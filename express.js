@@ -5,9 +5,15 @@ import langCard from "./api/top-langs.js";
 import wakatimeCard from "./api/wakatime.js";
 import gistCard from "./api/gist.js";
 import express from "express";
+import { inject } from "@vercel/analytics";
 
 const app = express();
 const router = express.Router();
+
+// Initialize Vercel Web Analytics
+if (process.env.NODE_ENV !== "test") {
+  inject();
+}
 
 router.get("/", statsCard);
 router.get("/pin", repoCard);
