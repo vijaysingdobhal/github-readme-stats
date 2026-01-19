@@ -16,9 +16,13 @@ import {
   retrieveSecondaryMessage,
 } from "../src/common/error.js";
 import { parseArray, parseBoolean } from "../src/common/ops.js";
+import { initializeAnalytics } from "../src/common/analytics.js";
 
 // @ts-ignore
 export default async (req, res) => {
+  // Initialize Web Analytics tracking
+  initializeAnalytics();
+
   const {
     username,
     title_color,

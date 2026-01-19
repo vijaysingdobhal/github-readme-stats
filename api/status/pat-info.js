@@ -10,6 +10,7 @@
 import { request } from "../../src/common/http.js";
 import { logger } from "../../src/common/log.js";
 import { dateDiff } from "../../src/common/ops.js";
+import { initializeAnalytics } from "../../src/common/analytics.js";
 
 export const RATE_LIMIT_SECONDS = 60 * 5; // 1 request per 5 minutes
 
@@ -139,6 +140,9 @@ const getPATInfo = async (fetcher, variables) => {
  * @returns {Promise<void>} The response.
  */
 export default async (_, res) => {
+  // Initialize Web Analytics tracking
+  initializeAnalytics();
+
   res.setHeader("Content-Type", "application/json");
   try {
     // Add header to prevent abuse.

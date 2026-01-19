@@ -16,9 +16,13 @@ import { parseBoolean } from "../src/common/ops.js";
 import { renderError } from "../src/common/render.js";
 import { fetchRepo } from "../src/fetchers/repo.js";
 import { isLocaleAvailable } from "../src/translations.js";
+import { initializeAnalytics } from "../src/common/analytics.js";
 
 // @ts-ignore
 export default async (req, res) => {
+  // Initialize Web Analytics tracking
+  initializeAnalytics();
+
   const {
     username,
     repo,
